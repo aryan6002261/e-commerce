@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morrow &amp; Co. — Quietly Curated Homeware</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9C5B3F',
+        'sage': '#5E6B5C',
+        'sand': '#E6DDD3',
+        'light-primary': '#33251D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A3B32',
+        'light-on-primary-container': '#BAA599',
+        'light-secondary': '#665D58',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE0D9',
+        'light-on-secondary-container': '#6C625E',
+        'light-tertiary': '#1F2A2C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#354042',
+        'light-on-tertiary-container': '#A0ABAE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF8F6',
+        'light-on-background': '#1D1B1A',
+        'light-surface': '#FEF8F6',
+        'light-surface-dim': '#DFD9D7',
+        'light-surface-bright': '#FEF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F2F0',
+        'light-surface-container': '#F3EDEB',
+        'light-surface-container-high': '#EDE7E5',
+        'light-surface-container-highest': '#E7E1DF',
+        'light-on-surface': '#1D1B1A',
+        'light-surface-variant': '#EEE0D8',
+        'light-on-surface-variant': '#4E4540',
+        'light-outline': '#80756F',
+        'light-outline-variant': '#D2C4BD',
+        'light-inverse-surface': '#32302F',
+        'light-inverse-on-surface': '#F6EFED',
+        'light-inverse-primary': '#D9C2B6',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D9C2B6',
+        'dark-on-primary': '#3B2D25',
+        'dark-primary-container': '#4A3B32',
+        'dark-on-primary-container': '#BAA599',
+        'dark-secondary': '#D1C4BE',
+        'dark-on-secondary': '#362F2B',
+        'dark-secondary-container': '#504743',
+        'dark-on-secondary-container': '#C2B6B0',
+        'dark-tertiary': '#BDC9CB',
+        'dark-on-tertiary': '#273234',
+        'dark-tertiary-container': '#354042',
+        'dark-on-tertiary-container': '#A0ABAE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#151312',
+        'dark-on-background': '#E7E1DF',
+        'dark-surface': '#151312',
+        'dark-surface-dim': '#151312',
+        'dark-surface-bright': '#3B3937',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1D1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2C2928',
+        'dark-surface-container-highest': '#373433',
+        'dark-on-surface': '#E7E1DF',
+        'dark-surface-variant': '#4E4540',
+        'dark-on-surface-variant': '#D2C4BD',
+        'dark-outline': '#9A8E88',
+        'dark-outline-variant': '#4E4540',
+        'dark-inverse-surface': '#E7E1DF',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#6C5B51',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '92px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/40">
+      <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#top" class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">
+            Morrow &amp; Co.
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#top" class="font-label text-label-lg text-light-on-surface transition-colors duration-state-change hover:text-accent" data-design-text-token="label-lg">Home</a>
+            <a href="#catalog" class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface" data-design-text-token="label-lg">Shop</a>
+            <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface" data-design-text-token="label-lg">Collections</a>
+            <a href="#story" class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface" data-design-text-token="label-lg">Our Story</a>
+            <a href="#newsletter" class="font-label text-label-lg text-light-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface" data-design-text-token="label-lg">Journal</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#account" class="hidden sm:inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">
+            Account
+          </a>
+          <a href="#catalog-search" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Jump to catalog search" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+          <button id="bag-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin pt-gutter-lg pb-section-lg flex flex-col gap-section-sm md:gap-section-lg">
+
+        <!-- Immersive Editorial Hero -->
+        <section aria-label="Featured Collection" class="relative overflow-hidden rounded-xl bg-light-surface-container min-h-[520px] md:min-h-[620px] flex items-end md:items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZNpYlLp5PDOwlJYKOEEMOaONM-jAx0sLlkyGzwnxqFKHCwf1mzULSjhHMazqcS1mEJri8mJSX6tMdhI5OSRgiIqdc7Tz3lQfz0L5PbtqwZPB7O-WxGE3J7NON6b02mIus_vk0DpfFjd3fxkKwWs5wN65GAaAIrumG___gmpTopAozePH-gVNhPct2WKwunodvH8RLnslkl54COYSUdNvB63WuDScvPKcIhFNBOaN1lyuvqjE" alt="Sculptural stoneware vase with dried olive branches beside a natural linen armchair" class="absolute inset-0 w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/80 to-light-surface/75"></div>
+
+          <div class="relative z-10 w-full p-gutter-xl md:p-16 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-end">
+            <div class="md:col-span-8 flex flex-col items-start gap-gutter-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-accent" data-design-text-token="label-md">
+                Autumn / Winter Edit
+              </span>
+              <h1 class="font-display text-display-xl-mobile md:text-display-xl text-light-on-surface text-balance" data-design-text-token="display-xl">
+                Quiet Objects for Considered Living
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Hand-thrown stoneware, heavy Belgian flax linen, and solid white oak pieces crafted in small batches for calm daily rituals.
+              </p>
+              <div class="pt-gutter-sm">
+                <a href="#catalog" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Explore Collection</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 md:text-right flex flex-col md:items-end gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Material Provenance</span>
+              <p class="font-body text-body-sm text-light-on-surface max-w-[260px] text-pretty" data-design-text-token="body-sm">
+                Sourced from independent ateliers in Kyoto, Antwerp, and Oaxaca.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Curated Visual Category Tiles (2-row asymmetrical grid) -->
+        <section id="categories" aria-label="Curated Categories" class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg items-stretch">
+
+            <!-- Tile 1: Ceramics (1 col) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-inverse-surface min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZUFko8sY-B9w_-abZjY80NgMsbjTweZANvIqHqUzf2dKFoGFXzfi3neC81DcjgOXJjIGv6JPjwDWtqsVrVwSmS6k1jtwjOaJGvQJcFmy20A6NEvvvbevQy4tPUtCahyzGI2tdh69IW8l7zKE0t0egPIR3tEk8HN3P6J-Pe3m_C6Q7X8Jf3JrZVxVeAQVtgelfwr_MbWxrini8Xk1VhevXxfnGUnsRQBbuxESqwmk76fvkU4EL2w" alt="Hand-thrown stoneware pitcher and bowls" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/80 to-light-inverse-surface/20"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Hand-Thrown</span>
+                <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Ceramics</h2>
+                <button type="button" data-filter-target="Ceramics" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tile 2: Textiles (1 col) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-secondary-container min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-Wt6QjSACN2Dhgg8LSKk6_BCgONtFM4SjC2fgPEUaQxVZvygZ55bxtY9QI-Uy0q38IB9VelJ8uz_lCp_RGUwbvNGp_LXd843Rz0tccTKKB_DK6taY1AUErnQZYiinAbMRf9-8J7iLF33F7FwrhaanCGYt0uQSXTussGh00i3zCFxa4wt-1MLeCESV_PED3NjfK2H6ZmuhcyVtsTjDb1J14DZjVSEaFX_LW3ocee1VX-ABOojMBA" alt="Folded Belgian flax linen throws" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/80 to-light-inverse-surface/20"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Belgian Flax</span>
+                <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Textiles</h2>
+                <button type="button" data-filter-target="Textiles" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tile 3: Lighting (2 cols) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-primary-container md:col-span-2 min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKBSqoxVPE4E8nccmWnOmaEfMIVqDfGMBW-_5zM24kNnkvCbMgKqFrmTF3uPQGst1qcLKBsP-VULuYAwyPiZl_5mmMo-W3ezu7cE7ELOUmoGqRMS3bTZVgicJJEdAH2EFKnO945EzksPVzHXROOWlrstPl4K_9DG_m0gJ5qL-LKRuoWTZ2sx5b3roNBx8pJywFljdGWwQ8Te9960z3Dj8hy76E5XyGLkyD4E01OcEJDBIgjtfr5g" alt="Sculptural alabaster and brushed brass table lamp" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-r from-light-inverse-surface/95 via-light-inverse-surface/75 to-light-inverse-surface/15"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm max-w-xs">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Alabaster &amp; Brass</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-on-surface" data-design-text-token="headline-lg">Architectural Lighting</h2>
+                <button type="button" data-filter-target="Lighting" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tile 4: Tableware (2 cols) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-surface-container-high md:col-span-2 min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkmRWza0mxaR0-_meMhdz9u1rdXDBJv9GSgBsQGD0YZMdlqgZ8NWxxxdKk86vZeku1VLRHPXR1mvN-rFKAmlTLDqu4kllXCyAkC0nZCLBwLnqBl2KGtyS-WKC6WUxMVbgqfwfRJmEZnoanAQXlpamlA82vAl4VfFBwnad2O1hJK4raNgSMU1BXF2qtv0te65-5EdvGxDf3-XFsdlaV2npHzek25aEIOdlRq_DAK1_J-TYexDUMJYk" alt="Artisanal ceramic dinnerware and walnut serving spoons" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-r from-light-inverse-surface/95 via-light-inverse-surface/75 to-light-inverse-surface/15"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm max-w-xs">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Dining Rituals</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-on-surface" data-design-text-token="headline-lg">Tableware &amp; Serve</h2>
+                <button type="button" data-filter-target="Tableware" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tile 5: Scent & Bath (1 col) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-tertiary-container min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP3Kk8VrusJR3cbO7-AQ-tdFSlJJ8U1XuBbNBx6XKV8zAtucr6sGPWsAprsJptZqFGpr-PtO4-zqUVaDMIRwc4dhaowIiPdxR_8q7eBrdhE9jPciY2Q8y54zwWPPzAJvNqcAqFNfRvbayY3oD-gKCs_jaw9bzjPgEZujMHOi79kJIiBQuLQUu96PQ55CvtM7qgKgXfVWw11kSBZov_dnLj6L6l6wPvG4GHxlYB9ZVd47JO" alt="Amber glass apothecary diffuser and beeswax candle" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/80 to-light-inverse-surface/20"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Botanical</span>
+                <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Scent &amp; Bath</h2>
+                <button type="button" data-filter-target="Scent" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tile 6: Furniture (1 col) -->
+            <div class="group relative overflow-hidden rounded-lg bg-light-primary-container min-h-[280px] p-gutter-xl flex flex-col justify-end">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrChM2OwXYnxML0HqT2kyNO5VvNmv4ktvirPYol04HpvZLSTki7cEclvbC8ABULV2pynA2YifiZTo0ryzWk2CF0ot3b5HmYtL-Z7F0aIeMTkwsPdyGS0Og6hVGrQG24MkakBrvdZoj-0fP0n2JFy_-fdCmHTer3LNzlBOSbMTud0dV5KaSPzhe8dTsMPuf_l0udliGWyktnNzBsq32xV8E-EkpTQKJLZnT2Zx7MYCxbHT5jUCwa8DBQ" alt="Solid white oak low-profile lounge stool" class="absolute inset-0 w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/80 to-light-inverse-surface/20"></div>
+              <div class="relative z-10 flex flex-col items-start gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-inverse-on-surface" data-design-text-token="label-sm">Solid White Oak</span>
+                <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Furniture</h2>
+                <button type="button" data-filter-target="All" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary-container">
+                  <span data-design-text-token="label-md">Browse</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Trust & Brand-Values Strip -->
+        <section aria-label="Brand Values" class="border-y border-light-outline-variant/60 py-gutter-xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[28px] text-accent shrink-0" aria-hidden="true">local_shipping</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Complimentary Shipping</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Carbon-neutral delivery on orders over $150.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[28px] text-accent shrink-0" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">30-Day Home Trial</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Live with your pieces before deciding.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[28px] text-accent shrink-0" aria-hidden="true">support_agent</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Design Concierge</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Personal styling &amp; trade guidance.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[28px] text-accent shrink-0" aria-hidden="true">eco</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Sustainably Crafted</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Natural glazes, FSC timber &amp; raw flax.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Brand / Editorial Banner -->
+        <section aria-label="Seasonal Studio Feature" class="relative overflow-hidden rounded-xl bg-light-primary text-light-on-primary p-gutter-xl md:p-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md uppercase tracking-widest text-light-inverse-primary" data-design-text-token="label-md">Limited Studio Edition</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+                The Raw Earth Series
+              </h2>
+              <p class="font-mono text-mono-md text-light-on-primary-container" data-design-text-token="mono-md">
+                Nov 15 — Dec 20
+              </p>
+            </div>
+
+            <div class="lg:col-span-4 flex justify-center">
+              <div class="w-full max-w-[340px] aspect-[4/3] overflow-hidden rounded-lg border border-light-on-primary/15">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT14ZneutVWT6v-yI0W2d9-Bmu57_-BipioVDSITZK5HlJ0VhX6KcarTS7zStJ6gH4k1WQDbapkPwrYf9TP77uSqS3FJQbnBHeRqt5M3GhzjapEtg4XP2txN0NKWZoqg_a_VBav7eXX-oPNMJS5rMvV0NuU65cspFrMsBhGTtQ4JwJ0xf9CHEDWfw9r3jIQkdAGD2QAzx6q5NdmlzwHLFGuj06VFVb4Mr_vwGvpiZQb9snMIE3Q2fH" alt="Unglazed stoneware vessels drying in an artisan pottery studio" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col items-start gap-gutter-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-light-inverse-primary" data-design-text-token="label-md">Kyoto Atelier Collaboration</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">
+                Autumn Kiln Firing
+              </h3>
+              <p class="font-body text-body-md text-light-on-primary/85 text-pretty" data-design-text-token="body-md">
+                Forty-eight numbered vessels wood-fired over four days, celebrating subtle ash-glaze variations and tactile stoneware grain.
+              </p>
+              <a href="#catalog" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-xl py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-light-secondary-container">
+                <span data-design-text-token="label-lg">Shop the Edit</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Spacious Product Discovery Section -->
+        <section id="catalog" aria-label="Product Discovery" class="flex flex-col gap-gutter-xl">
+          <div class="text-center max-w-xl mx-auto flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Curated Objects
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Enduring pieces for the table, living room, and bath—designed to age gracefully alongside your home.
+            </p>
+          </div>
+
+          <!-- Filter, Search & Sort Controls -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant/50">
+            <div id="category-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by category">
+              <button type="button" data-category="All" aria-pressed="true" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">All Objects</span>
+              </button>
+              <button type="button" data-category="Ceramics" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Ceramics</span>
+              </button>
+              <button type="button" data-category="Textiles" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Textiles</span>
+              </button>
+              <button type="button" data-category="Lighting" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Lighting</span>
+              </button>
+              <button type="button" data-category="Tableware" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Tableware</span>
+              </button>
+              <button type="button" data-category="Scent" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Scent</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center">
+                <span class="sr-only">Search objects</span>
+                <span class="material-symbols-outlined absolute left-4 text-[18px] text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+                <input id="catalog-search" type="search" placeholder="Search objects..." class="w-full sm:w-56 rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-11 pr-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+              </label>
+
+              <label class="flex items-center gap-gutter-xs">
+                <span class="sr-only">Sort products</span>
+                <select id="catalog-sort" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Refined 4-Column Product Grid -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Product cards rendered by inline script for live filter/sort -->
+          </div>
+          <p id="empty-catalog-msg" hidden class="text-center py-gutter-xl font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            No objects match your current filter. Try clearing your search or selecting All Objects.
+          </p>
+        </section>
+
+        <!-- Understated Brand Story Section -->
+        <section id="story" aria-label="Brand Story" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center py-gutter-lg">
+          <div class="lg:col-span-6 overflow-hidden rounded-xl bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPAKaWgubiNrfJ45DkXZ5FwLn9wF5ReQclyuPxysQzOOgiBUB4j-X1tGJOYnMBBRh8XyoC8e_jixC9VJhecfTiL5qTEdGgtxuupRPiEH-lNm4Fpojg8Q_a9RsQLcZ7B9RUmrjYyf-frVxkAXDjFr79s-edMmS4-yjctUjA-iaBJBQyIPfA2AjjqGP6CAjCODM3ZDwWxqs22--ovPB1xiHvFgK2cSEFAoddFUEanV4i16CZHywP" alt="Serene interior with limewash plaster walls, linen drapery, and handcrafted oak console" class="w-full aspect-[4/3] object-cover">
+          </div>
+          <div class="lg:col-span-6 lg:pl-gutter-xl flex flex-col items-start gap-gutter-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-accent" data-design-text-token="label-md">Our Philosophy</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Crafted for Quiet Living
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Founded in 2019, Morrow &amp; Co. partners directly with family-run ceramicists, weavers, and woodworkers. We believe the objects we touch each morning—a stoneware mug, a heavy linen throw, a warm brass lamp—should bring stillness to the everyday.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Every piece is produced in measured quantities using honest, unbleached materials that deepen in character over decades of use.
+            </p>
+            <a href="#newsletter" class="mt-gutter-xs inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface border-b border-light-primary pb-1 hover:text-accent hover:border-accent transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span>Read the Studio Journal</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Elegant Newsletter Signup -->
+        <section id="newsletter" aria-label="Newsletter Signup" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-xl md:p-16 text-center">
+          <div class="max-w-lg mx-auto flex flex-col items-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase tracking-widest text-accent" data-design-text-token="label-sm">The Morrow Journal</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Notes from the Studio
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Receive early access to small-batch kiln releases, seasonal lookbooks, and quiet home essays.
+            </p>
+            <form id="newsletter-form" class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-sm">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" required placeholder="you@domain.com" class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Subscribe</span>
+              </button>
+            </form>
+            <p id="newsletter-status" hidden class="font-body text-body-sm text-sage" data-design-text-token="body-sm">
+              Thank you—you are on the list for our next studio note.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Spacious Multi-Column Footer -->
+    <footer class="border-t border-light-outline-variant/60 bg-light-surface-container-low">
+      <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-section-sm md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant/50">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Morrow &amp; Co.</span>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-xs text-pretty" data-design-text-token="body-md">
+              Thoughtfully curated homeware, ceramics, and textiles crafted from natural materials.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Shop</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+              <li><a href="#catalog" class="hover:text-light-on-surface transition-colors">Ceramics</a></li>
+              <li><a href="#catalog" class="hover:text-light-on-surface transition-colors">Belgian Linen</a></li>
+              <li><a href="#catalog" class="hover:text-light-on-surface transition-colors">Lighting</a></li>
+              <li><a href="#catalog" class="hover:text-light-on-surface transition-colors">Tableware</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Company</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+              <li><a href="#story" class="hover:text-light-on-surface transition-colors">Our Story</a></li>
+              <li><a href="#story" class="hover:text-light-on-surface transition-colors">Atelier Partners</a></li>
+              <li><a href="#newsletter" class="hover:text-light-on-surface transition-colors">Journal</a></li>
+              <li><a href="#top" class="hover:text-light-on-surface transition-colors">Trade Program</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Client Care</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+              <li><a href="#top" class="hover:text-light-on-surface transition-colors">Shipping &amp; Returns</a></li>
+              <li><a href="#top" class="hover:text-light-on-surface transition-colors">Care Guide</a></li>
+              <li><a href="#top" class="hover:text-light-on-surface transition-colors">FAQ</a></li>
+              <li><a href="#top" class="hover:text-light-on-surface transition-colors">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Showroom</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              214 Mercer Street<br>
+              Portland, OR 97209<br>
+              Tue – Sun, 10am – 6pm
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-light-on-surface-variant">
+          <span data-design-text-token="body-sm">© 2026 Morrow &amp; Co. All rights reserved.</span>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#top" class="hover:text-light-on-surface transition-colors">Privacy Policy</a>
+            <a href="#top" class="hover:text-light-on-surface transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Subtle Bag Feedback Toast -->
+    <div id="bag-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-40 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-3 font-label text-label-md shadow-lg">
+      Added to your bag
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="82a910bceb656c85===../../images/prod_pitcher.jpg|||e3640efcd15d9828===../../images/prod_throw.jpg|||04769ac789065429===../../images/prod_lamp.jpg|||0a70ca219af91f59===../../images/prod_carafe.jpg|||dbfa556cbaf8ece3===../../images/prod_bowl.jpg|||8f764b25c1eee148===../../images/prod_candle.jpg|||128affb82cdb74f2===../../images/prod_vase.jpg|||f2a1610b1bbb1fa8===../../images/prod_cushion.jpg">
+    (function () {
+      const products = [
+        {
+          id: 'pitcher',
+          name: 'Oatmeal Stoneware Pitcher',
+          category: 'Ceramics',
+          material: 'Matte glazed stoneware',
+          price: 118,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCsn5Kua3DhIMTXRCvZilvYAKgmYLLBmYGKc-hq5F2aEpus-HggxlpqUPbS8twKlce2Qp2Yri0raF4Vb_QPXJhjijl3wuoFRgtZ8I2XNa7q3zNUuloXLXatSaFVcVPhMSnoevQ0dlB0chNhbhCK2NKJI739AroL3aVBygQ6dDm5-mxaLEtNYH9qLYuHGi_WU7L-HHWVgvRNhZQINw9OCsiQ-TlqVYtmZRp16TRGyJI_UgNuiOwVOg'
+        },
+        {
+          id: 'throw',
+          name: 'Flax Linen Heavy Throw',
+          category: 'Textiles',
+          material: '100% Belgian flax linen',
+          price: 185,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDLUKyUKR_eGSvMH_GyvKo2-RRvoBJ0KICLSeqRk4IGw0E5-tx5XztkP_PZkPc3Y12hUnt85Ud9THm4htcOeb_ec2cYGpRAjcQWAQwFLHSErdeTqz7h5rp_RBAEukKklqQ4hnj0VfhvRSeqtCNd9vGWWi1vQfsbWUmC434DVQdrLynQFYjUjA07As_RrasKKACAf5GbJoJw8zhejJ1wwBgaTCQ9i_qDMjaHtovISc9lqrZCgw'
+        },
+        {
+          id: 'lamp',
+          name: 'Honed Travertine Dome Lamp',
+          category: 'Lighting',
+          material: 'Travertine & aged brass',
+          price: 340,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCoZ8NzOoPN4ulm4KT8uaqLLncJasex1wuI-zOQ0ZrDxUKN05BGXMXiMzS_2vMygXM6q-SxqbUXRVm9PoNogXwpHfBrX25ZopcJAUpKxVLT0SEyZJUzRgAnY8ya0GDIFz9B_ZUJeyjGWfkQUCRZpI9YhBE3-Yb_U7OsZ-urbICAhTYETNK9DkFGsSh6EMT_0CtgDr2ryYQKR3yQ942krCkZX4HTmBIydEkYUK4KPffawZ58'
+        },
+        {
+          id: 'carafe',
+          name: 'Smoked Glass Bedside Carafe',
+          category: 'Tableware',
+          material: 'Mouth-blown borosilicate',
+          price: 78,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBCdDc0YcORDM2aHDHIbbyNioPpOjqTD3Bmx_Gnx_elJ9zuIb6_FR5BYXglRGA57mKe6OQInPmgk6ro7e4lfOJwBJOVpccj5lF2C6bwVhSAhPkNsPPIBU1R-EoF96c1PGRmJjqz2gwyCdkHisVCqAQVknde0sIbcvtjBtljMlei_WkV86Ag5Q-17N2-XRHkSqKSEXWtWt9-d2H2SlxZG7krramKibGZOYhsKeTI-T0RAd2Ra-IY'
+        },
+        {
+          id: 'bowl',
+          name: 'Carved Black Walnut Bowl',
+          category: 'Tableware',
+          material: 'Hand-turned American walnut',
+          price: 145,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDx2L-NNFGTM4zEyirWG7hrstkslxQ-BeaWSo0LrivR8P9SAGSYn54s0Co2ZDxP7ZNjR5Ldq4dSQ6suHp8o8VopUMLb5fMqrQUAStKYFhqP85ddnB9OpV8VaAsBZk10CXZ9gzSDzXk6JV2GRceTLISHakFPKzdeGRvvzT7t4An0ZOpWNcjMa7mZsIb7arVrk-f2tbbj810YSJ_HBtNIGiDH_YrmOdnYhomQC8_2RdFYby0FPQ'
+        },
+        {
+          id: 'candle',
+          name: 'Terracotta Vessel Candle',
+          category: 'Scent',
+          material: 'Cedarwood, vetiver & beeswax',
+          price: 54,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBAuMmsNKD_OPELi9JLBom-jb3ec1hHgwMqh0VQDc06UNAhM6euZb7Zc-tN_UHzpBS_VVIqIpGQnN2vC_M7qLvvyLu1QGFrJmSFCbF84-nNLaUvTb8P0gJW8U5uwFTejdFyQdD3m04TYvBURfL1HpArl5FnkFZfJpRJCUwbdycOTb-_gVf2Sc7aPL7k0dlmegzbkz-_NPrZRgdHKLz3OzylAv1_DTYQE3Uq-EUQt7sD7YgOXtQ'
+        },
+        {
+          id: 'vase',
+          name: 'Fluted Raw Porcelain Vase',
+          category: 'Ceramics',
+          material: 'Unglazed bisque porcelain',
+          price: 96,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBVlfoa7nahjQmDDvqf8SneTuueAeilCtrNaYN6BwFbvEKeAwuFH3-ntq9Cy_uTEkrs7I2EZv3BSCg7J6SFaCXyL53EVA-cZi30W4-VU2_uYhqHZ-9AIV6LePt2bLwopAKOaMJdfLceF1fMCWZB3NrC-QH6P3N55bLs1r1Dc7_ZvdxCgYGe_z9u6ngp1yZpDO_uDNiSRHqFOlKYpzdgQPmWsvPAQG8tgiMWtc7ORRu-KBMsyw'
+        },
+        {
+          id: 'cushion',
+          name: 'Undyed Wool Bouclé Cushion',
+          category: 'Textiles',
+          material: 'Organic highland wool',
+          price: 112,
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDGQWIYexPvnNZIL4vyCzpYcnmL7VWmoIfA-6SnTLBz_vh56mjidVzHkWzoPndmKY_OyHudmAnqbqsqh13jS06VYB_-R04zL3MJZ_e3h4Dm3CyCbDdAMYsb0bRKjz5ES3tw9zPoVMnST7pU-L8kn9xn9P4W5rSBY_Tlerq680Y3vOh-8UUhzuKAfcX0J6qByW8w1fkS4dOD5dDDtAuk0qVPJRZZEPxk8e9AM5jG3KFAp3YQY-Xp0w'
+        }
+      ];
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let sortOrder = 'featured';
+      let bagCount = 0;
+      let toastTimer = null;
+
+      const grid = document.getElementById('product-grid');
+      const emptyMsg = document.getElementById('empty-catalog-msg');
+      const searchInput = document.getElementById('catalog-search');
+      const sortSelect = document.getElementById('catalog-sort');
+      const bagCountEl = document.getElementById('bag-count');
+      const bagToastEl = document.getElementById('bag-toast');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const categoryJumpButtons = document.querySelectorAll('[data-filter-target]');
+
+      function renderProducts() {
+        let filtered = products.filter(function (p) {
+          const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.material.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        if (sortOrder === 'price-asc') {
+          filtered = filtered.slice().sort(function (a, b) { return a.price - b.price; });
+        } else if (sortOrder === 'price-desc') {
+          filtered = filtered.slice().sort(function (a, b) { return b.price - a.price; });
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyMsg.hidden = false;
+          return;
+        }
+
+        emptyMsg.hidden = true;
+        grid.innerHTML = filtered.map(function (p) {
+          return (
+            '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group flex flex-col gap-gutter-md rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant/40 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container h-full">' +
+              '<div class="aspect-square w-full overflow-hidden rounded-md bg-light-surface-container-lowest">' +
+                '<img src="' + p.image + '" alt="' + p.name + '" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">' +
+              '</div>' +
+              '<header class="flex flex-col gap-gutter-xs flex-1">' +
+                '<span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">' + p.category + '</span>' +
+                '<h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">' + p.name + '</h3>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + p.material + '</p>' +
+              '</header>' +
+              '<div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/30">' +
+                '<span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$' + p.price + '</span>' +
+                '<button type="button" data-add-id="' + p.id + '" class="font-label text-label-md text-light-primary hover:text-accent transition-colors duration-state-change" data-design-text-token="label-md">Add to Bag</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        filterChips.forEach(function (chip) {
+          const isSelected = chip.getAttribute('data-category') === cat;
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            chip.className = 'filter-chip inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-2 font-label text-label-md transition-colors duration-state-change';
+          } else {
+            chip.className = 'filter-chip inline-flex items-center justify-center rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-lg py-2 font-label text-label-md hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change';
+          }
+        });
+        renderProducts();
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          setCategory(chip.getAttribute('data-category'));
+        });
+      });
+
+      categoryJumpButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter-target');
+          setCategory(target);
+          const catalogEl = document.getElementById('catalog');
+          if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener('change', function (e) {
+          sortOrder = e.target.value;
+          renderProducts();
+        });
+      }
+
+      if (grid) {
+        grid.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-add-id]');
+          if (!btn) return;
+          bagCount += 1;
+          bagCountEl.textContent = String(bagCount);
+          const prodId = btn.getAttribute('data-add-id');
+          const prod = products.find(function (p) { return p.id === prodId; });
+          bagToastEl.textContent = (prod ? prod.name : 'Item') + ' added to bag';
+          bagToastEl.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            bagToastEl.hidden = true;
+          }, 2400);
+        });
+      }
+
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterStatus = document.getElementById('newsletter-status');
+      if (newsletterForm && newsletterStatus) {
+        newsletterForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          newsletterStatus.hidden = false;
+          newsletterForm.reset();
+        });
+      }
+
+      renderProducts();
+    })();
+  </script>
+
+
+</body></html>

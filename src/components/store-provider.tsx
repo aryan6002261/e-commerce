@@ -1,8 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ArrowRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { ReactNode } from "react";
+import { SafeImage } from "@/components/safe-image";
 import { formatPrecisePrice } from "@/lib/format";
 
 export interface CartProduct {
@@ -12,6 +22,7 @@ export interface CartProduct {
   price: number;
   imageUrl: string;
   stock?: number;
+  category?: string;
 }
 
 export interface CartLine extends CartProduct {
@@ -41,9 +52,14 @@ const cartListeners = new Set<() => void>();
 function isCartLine(value: unknown): value is CartLine {
   if (!value || typeof value !== "object") return false;
   const line = value as Record<string, unknown>;
-  return typeof line.id === "number" && typeof line.slug === "string" &&
-    typeof line.name === "string" && typeof line.price === "number" &&
-    typeof line.imageUrl === "string" && typeof line.quantity === "number";
+  return (
+    typeof line.id === "number" &&
+    typeof line.slug === "string" &&
+    typeof line.name === "string" &&
+    typeof line.price === "number" &&
+    typeof line.imageUrl === "string" &&
+    typeof line.quantity === "number"
+  );
 }
 
 function parseCart(value: string | null): CartLine[] {
@@ -115,7 +131,11 @@ export function useStore() {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const cart = useSyncExternalStore(subscribeToCart, getCartSnapshot, getServerCartSnapshot);
+  const cart = useSyncExternalStore(
+    subscribeToCart,
+    getCartSnapshot,
+    getServerCartSnapshot,
+  );
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const addToCart = useCallback((product: CartProduct, quantity = 1) => {
@@ -168,7 +188,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       openCart,
       closeCart,
     }),
-    [cart, cartCount, subtotal, drawerOpen, addToCart, updateQuantity, removeFromCart, clearCart, openCart, closeCart],
+    [
+      cart,
+      cartCount,
+      subtotal,
+      drawerOpen,
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart,
+      openCart,
+      closeCart,
+    ],
   );
 
   return (
@@ -180,7 +211,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 }
 
 function CartDrawer() {
-  const { cart, subtotal, drawerOpen, closeCart, updateQuantity, removeFromCart } = useStore();
+  const { cart, cartCount, subtotal, drawerOpen, closeCart, updateQuantity, removeFromCart } =
+    useStore();
   const freeShippingTarget = 7500;
   const remaining = Math.max(0, freeShippingTarget - subtotal);
 
@@ -199,70 +231,188 @@ function CartDrawer() {
 
   return (
     <>
-      <button
-        type="button"
-        aria-label="Close shopping bag"
-        className={`drawer-backdrop${drawerOpen ? " is-open" : ""}`}
+      <div
+        aria-hidden={!drawerOpen}
         onClick={closeCart}
-        tabIndex={drawerOpen ? 0 : -1}
+        className={`fixed inset-0 z-40 bg-inverse-surface/40 backdrop-blur-[2px] transition-opacity duration-200 ${
+          drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
       />
-      <aside className={`cart-drawer${drawerOpen ? " is-open" : ""}`} aria-label="Shopping bag" aria-hidden={!drawerOpen}>
-        <div className="drawer-heading">
-          <div>
-            <span className="eyebrow">YOUR GOOD THINGS</span>
-            <h2>Your bag <span className="bag-count">{cart.length}</span></h2>
+
+      <aside
+        aria-label="Shopping bag"
+        aria-hidden={!drawerOpen}
+        className={`fixed top-0 right-0 z-50 w-full max-w-[460px] h-dvh bg-surface border-l border-outline-variant/50 shadow-2xl flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
+          drawerOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="px-7 py-6 border-b border-outline-variant/50 flex items-center justify-between">
+          <div className="flex items-baseline gap-3">
+            <h2 className="font-display text-[30px] font-medium leading-none text-on-surface">
+              Your Bag
+            </h2>
+            <span className="font-mono text-[13px] tabular-nums text-on-surface-variant">
+              ({cartCount})
+            </span>
           </div>
-          <button type="button" className="icon-button drawer-close" onClick={closeCart} aria-label="Close shopping bag">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          <button
+            type="button"
+            onClick={closeCart}
+            aria-label="Close shopping bag"
+            className="w-10 h-10 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 
-        {remaining > 0 && cart.length > 0 && (
-          <div className="shipping-progress">
-            <p>You’re <strong>{formatPrecisePrice(remaining)}</strong> away from complimentary shipping.</p>
-            <div className="shipping-progress-track"><span style={{ width: `${Math.min(100, (subtotal / freeShippingTarget) * 100)}%` }} /></div>
+        {cart.length > 0 && (
+          <div className="px-7 py-4 border-b border-outline-variant/40 bg-surface-low">
+            {remaining > 0 ? (
+              <div className="flex flex-col gap-2.5">
+                <p className="text-[13px] text-on-surface-variant">
+                  Add{" "}
+                  <span className="font-mono font-medium tabular-nums text-on-surface">
+                    {formatPrecisePrice(remaining)}
+                  </span>{" "}
+                  more for complimentary shipping.
+                </p>
+                <div className="h-1 w-full rounded-full bg-outline-variant/40 overflow-hidden">
+                  <div
+                    className="h-full bg-accent rounded-full transition-all duration-300"
+                    style={{
+                      width: `${Math.min(100, (subtotal / freeShippingTarget) * 100)}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            ) : (
+              <p className="text-[13px] font-bold text-sage">
+                Complimentary shipping unlocked on this order.
+              </p>
+            )}
           </div>
         )}
-        {cart.length > 0 && remaining === 0 && <p className="free-shipping-note">Lovely — shipping’s on us.</p>}
 
         {cart.length === 0 ? (
-          <div className="cart-empty">
-            <div className="empty-bag-icon" aria-hidden="true">✳</div>
-            <h3>A little room for something lovely.</h3>
-            <p>Your bag is waiting for something good.</p>
-            <Link href="/#shop" className="button button-dark" onClick={closeCart}>Find your favorite things <span>↗</span></Link>
+          <div className="flex-1 px-7 py-16 flex flex-col items-center justify-center text-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+              <ShoppingBag className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <h3 className="font-display text-[28px] font-medium text-on-surface">
+              Your bag is empty
+            </h3>
+            <p className="text-[14px] text-on-surface-variant max-w-xs leading-relaxed">
+              Explore our curated stoneware, flax linen, and lighting pieces to begin.
+            </p>
+            <Link
+              href="/#catalog"
+              onClick={closeCart}
+              className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-7 py-3 text-[14px] font-bold hover:bg-primary-container transition-colors"
+            >
+              <span>Explore Collection</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            </Link>
           </div>
         ) : (
           <>
-            <div className="drawer-items">
+            <div className="flex-1 overflow-y-auto px-7 divide-y divide-outline-variant/40">
               {cart.map((line) => (
-                <article className="drawer-item" key={line.slug}>
-                  <Link href={`/products/${line.slug}`} className="drawer-item-image" onClick={closeCart}>
-                    <img src={line.imageUrl} alt={line.name} />
+                <article className="py-5 flex gap-4" key={line.slug}>
+                  <Link
+                    href={`/products/${line.slug}`}
+                    onClick={closeCart}
+                    className="w-20 h-24 rounded-xl overflow-hidden bg-surface-container shrink-0"
+                  >
+                    <SafeImage
+                      src={line.imageUrl}
+                      alt={line.name}
+                      category={line.category}
+                      className="w-full h-full object-cover"
+                    />
                   </Link>
-                  <div className="drawer-item-copy">
-                    <div className="drawer-item-title-row">
-                      <Link href={`/products/${line.slug}`} onClick={closeCart}>{line.name}</Link>
-                      <span>{formatPrecisePrice(line.price * line.quantity)}</span>
-                    </div>
-                    <p>{formatPrecisePrice(line.price)} each</p>
-                    <div className="drawer-item-actions">
-                      <div className="quantity-control quantity-control-small" aria-label={`Quantity for ${line.name}`}>
-                        <button type="button" onClick={() => updateQuantity(line.slug, line.quantity - 1)} aria-label="Decrease quantity">−</button>
-                        <span>{line.quantity}</span>
-                        <button type="button" onClick={() => updateQuantity(line.slug, line.quantity + 1)} aria-label="Increase quantity">+</button>
+                  <div className="flex-1 min-w-0 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <Link
+                          href={`/products/${line.slug}`}
+                          onClick={closeCart}
+                          className="font-display text-[19px] font-medium leading-tight text-on-surface hover:text-accent transition-colors"
+                        >
+                          {line.name}
+                        </Link>
+                        <span className="font-mono text-[13px] tabular-nums text-on-surface shrink-0">
+                          {formatPrecisePrice(line.price * line.quantity)}
+                        </span>
                       </div>
-                      <button type="button" className="text-button remove-link" onClick={() => removeFromCart(line.slug)}>Remove</button>
+                      <p className="mt-1 font-mono text-[12px] tabular-nums text-on-surface-variant">
+                        {formatPrecisePrice(line.price)} each
+                      </p>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <div
+                        className="inline-flex items-center rounded-full border border-outline-variant/70 bg-surface-lowest"
+                        aria-label={`Quantity for ${line.name}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(line.slug, line.quantity - 1)}
+                          aria-label="Decrease quantity"
+                          className="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:text-accent transition-colors cursor-pointer"
+                        >
+                          <Minus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </button>
+                        <span className="w-6 text-center font-mono text-[12px] tabular-nums text-on-surface">
+                          {line.quantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(line.slug, line.quantity + 1)}
+                          aria-label="Increase quantity"
+                          className="w-8 h-8 inline-flex items-center justify-center text-on-surface hover:text-accent transition-colors cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => removeFromCart(line.slug)}
+                        className="text-[12px] font-bold text-on-surface-variant underline underline-offset-4 hover:text-accent transition-colors cursor-pointer"
+                      >
+                        Remove
+                      </button>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
-            <div className="drawer-footer">
-              <div className="drawer-subtotal"><span>Subtotal</span><strong>{formatPrecisePrice(subtotal)}</strong></div>
-              <p>Shipping &amp; taxes are calculated at checkout.</p>
-              <Link href="/checkout" className="button button-dark checkout-button" onClick={closeCart}>Continue to checkout <span>↗</span></Link>
-              <button type="button" className="text-button continue-shopping" onClick={closeCart}>Keep looking around</button>
+
+            <div className="px-7 py-6 border-t border-outline-variant/50 bg-surface-low flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[14px] font-bold text-on-surface">Subtotal</span>
+                <span className="font-mono text-[16px] font-medium tabular-nums text-on-surface">
+                  {formatPrecisePrice(subtotal)}
+                </span>
+              </div>
+              <p className="text-[12px] text-on-surface-variant">
+                Shipping and estimated taxes are calculated at checkout.
+              </p>
+              <Link
+                href="/checkout"
+                onClick={closeCart}
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary py-3.5 px-6 text-[14px] font-bold hover:bg-primary-container transition-colors"
+              >
+                <span>Continue to Checkout</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                onClick={closeCart}
+                className="py-1.5 text-[13px] font-bold text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+              >
+                Continue browsing
+              </button>
             </div>
           </>
         )}

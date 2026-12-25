@@ -12,27 +12,102 @@ interface MorrowStore {
   nextId: { product: number; user: number; order: number; orderItem: number };
 }
 
+const PLACEHOLDER_HOSTS = new Set([
+  "host",
+  "your-host",
+  "your_host",
+  "hostname",
+  "db-host",
+  "postgres-host",
+  "example.com",
+  "placeholder",
+  "<host>",
+]);
+
+function isUsableDatabaseUrl(url: string | undefined): url is string {
+  if (!url || !url.trim()) return false;
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol !== "postgres:" && parsed.protocol !== "postgresql:") {
+      return false;
+    }
+    const socketHost = parsed.searchParams.get("host");
+    if (socketHost && socketHost.startsWith("/")) {
+      return true;
+    }
+    const hostname = parsed.hostname.toLowerCase();
+    if (!hostname || PLACEHOLDER_HOSTS.has(hostname)) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function isConnectionError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const record = err as { code?: unknown; message?: unknown; cause?: unknown };
+  const code = typeof record.code === "string" ? record.code : "";
+  const message = typeof record.message === "string" ? record.message : "";
+  if (
+    ["EAI_AGAIN", "ENOTFOUND", "ECONNREFUSED", "ETIMEDOUT", "EHOSTUNREACH", "ENETUNREACH", "57P03"].includes(code) ||
+    /EAI_AGAIN|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|getaddrinfo|Connection terminated/i.test(message)
+  ) {
+    return true;
+  }
+  return record.cause ? isConnectionError(record.cause) : false;
+}
+
 const globalForDb = globalThis as typeof globalThis & {
   __arenaNextJsPostgresqlPool?: Pool;
   __morrowStore?: MorrowStore;
+  __morrowUseMock?: boolean;
 };
 
 const databaseUrl = process.env.DATABASE_URL;
+const usableDatabaseUrl = isUsableDatabaseUrl(databaseUrl);
 
-export const pool: Pool =
-  globalForDb.__arenaNextJsPostgresqlPool ??
-  (databaseUrl
-    ? new Pool({
+if (globalForDb.__morrowUseMock === undefined) {
+  globalForDb.__morrowUseMock = !usableDatabaseUrl;
+}
+
+const mockPool = new Proxy(
+  {},
+  {
+    get: () => async () => ({ rows: [] }),
+  },
+) as unknown as Pool;
+
+export function isUsingMockDb(): boolean {
+  return Boolean(globalForDb.__morrowUseMock || !usableDatabaseUrl);
+}
+
+export function enableMockFallback(): void {
+  globalForDb.__morrowUseMock = true;
+}
+
+const realPool: Pool | null = usableDatabaseUrl
+  ? (globalForDb.__arenaNextJsPostgresqlPool ??
+    (() => {
+      const created = new Pool({
         connectionString: databaseUrl,
         max: 10,
         idleTimeoutMillis: 30000,
         connectionTimeoutMillis: 5000,
-      })
-    : (new Proxy({}, {
-        get: () => async () => ({ rows: [] }),
-      }) as unknown as Pool));
+      });
+      created.on("error", () => {
+        // Prevent unhandled idle client errors from crashing the server.
+      });
+      return created;
+    })())
+  : null;
 
-globalForDb.__arenaNextJsPostgresqlPool = pool;
+if (realPool) {
+  globalForDb.__arenaNextJsPostgresqlPool = realPool;
+}
+
+export const pool: Pool = realPool ?? mockPool;
 
 const store: MorrowStore =
   globalForDb.__morrowStore ??
@@ -55,6 +130,21 @@ function getTable(table: any): { name: string; list: RecordItem[] } {
   return { name: "unknown", list: [] };
 }
 
+function toCamelCase(name: string): string {
+  return name.replace(/_([a-z0-9])/g, (_, ch: string) => ch.toUpperCase());
+}
+
+function resolveFieldKey(item: RecordItem, colName: string): string {
+  if (colName in item) return colName;
+  const camel = toCamelCase(colName);
+  if (camel in item) return camel;
+  return colName;
+}
+
+function isParamChunk(chunk: any): boolean {
+  return Boolean(chunk && typeof chunk === "object" && "value" in chunk && ("encoder" in chunk || chunk.constructor?.name === "Param"));
+}
+
 function parseCondition(cond: any) {
   if (!cond) return null;
   const chunks = cond.queryChunks || [];
@@ -64,20 +154,22 @@ function parseCondition(cond: any) {
   let isIn = false;
 
   for (const chunk of chunks) {
-    if (chunk && chunk.name && typeof chunk.name === "string") {
+    if (chunk && typeof chunk === "object" && typeof chunk.name === "string" && "table" in chunk) {
+      colName = chunk.name;
+    } else if (chunk && typeof chunk === "object" && typeof chunk.name === "string" && !colName) {
       colName = chunk.name;
     }
-    if (chunk && chunk.value !== undefined && chunk.constructor?.name === "Param") {
+    if (isParamChunk(chunk)) {
       val = chunk.value;
     }
     if (Array.isArray(chunk)) {
-      val = chunk.map((p: any) => (p && p.value !== undefined ? p.value : p));
+      val = chunk.map((p: any) => (isParamChunk(p) ? p.value : p));
       isIn = true;
     }
-    if (chunk && chunk.value && Array.isArray(chunk.value)) {
+    if (chunk && typeof chunk === "object" && Array.isArray(chunk.value)) {
       const str = chunk.value.join("");
       if (str.includes("!=") || str.includes("<>")) isNe = true;
-      if (str.includes("in") || str.includes("IN")) isIn = true;
+      if (str.includes(" in ") || str.includes(" IN ")) isIn = true;
     }
   }
 
@@ -88,7 +180,8 @@ function matchesCondition(item: RecordItem, cond: any): boolean {
   const parsed = parseCondition(cond);
   if (!parsed || !parsed.colName) return true;
   const { colName, val, isNe, isIn } = parsed;
-  const itemVal = item[colName];
+  const key = resolveFieldKey(item, colName);
+  const itemVal = item[key];
 
   if (isIn && Array.isArray(val)) {
     return val.includes(itemVal);
@@ -158,8 +251,10 @@ class MockQueryBuilder implements PromiseLike<any[]> {
         }
       }
       result.sort((a, b) => {
-        const valA = a[colName];
-        const valB = b[colName];
+        const keyA = resolveFieldKey(a, colName);
+        const keyB = resolveFieldKey(b, colName);
+        const valA = a[keyA];
+        const valB = b[keyB];
         if (valA < valB) return isDesc ? 1 : -1;
         if (valA > valB) return isDesc ? -1 : 1;
         return 0;
@@ -213,9 +308,12 @@ class MockInsertBuilder implements PromiseLike<any[]> {
     const inserted: any[] = [];
 
     for (const row of this.rawValues) {
-      if (this.conflictTarget && row[this.conflictTarget] !== undefined) {
-        const exists = list.some((item) => item[this.conflictTarget!] === row[this.conflictTarget!]);
-        if (exists) continue;
+      if (this.conflictTarget) {
+        const key = resolveFieldKey(row, this.conflictTarget);
+        if (row[key] !== undefined) {
+          const exists = list.some((item) => item[resolveFieldKey(item, key)] === row[key]);
+          if (exists) continue;
+        }
       }
 
       let idKey = "product" as keyof MorrowStore["nextId"];
@@ -271,10 +369,12 @@ class MockUpdateBuilder implements PromiseLike<any[]> {
     for (const item of list) {
       if (this.conditions.every((c) => matchesCondition(item, c))) {
         for (const [k, v] of Object.entries(this.valuesToSet)) {
-          if (v && typeof v === "object" && v.queryChunks) {
-            let decrement = 1;
+          if (v && typeof v === "object" && Array.isArray(v.queryChunks)) {
+            let decrement = 0;
             for (const chunk of v.queryChunks) {
-              if (chunk && chunk.value !== undefined && chunk.constructor?.name === "Param") {
+              if (typeof chunk === "number") {
+                decrement = chunk;
+              } else if (isParamChunk(chunk)) {
                 decrement = Number(chunk.value);
               }
             }
@@ -319,12 +419,18 @@ const mockDb = {
 };
 
 let realDb: ReturnType<typeof drizzle> | null = null;
-if (databaseUrl) {
+if (realPool && !isUsingMockDb()) {
   try {
-    realDb = drizzle(pool);
+    realDb = drizzle(realPool);
   } catch {
-    console.warn("[AI Studio] Database connection failed — using in-memory mock");
+    enableMockFallback();
   }
 }
 
-export const db: ReturnType<typeof drizzle> = (realDb ?? mockDb) as unknown as ReturnType<typeof drizzle>;
+export const db: ReturnType<typeof drizzle> = new Proxy({} as ReturnType<typeof drizzle>, {
+  get(_target, prop, receiver) {
+    const active = (isUsingMockDb() || !realDb ? mockDb : realDb) as Record<PropertyKey, unknown>;
+    const value = Reflect.get(active, prop, receiver);
+    return typeof value === "function" ? value.bind(active) : value;
+  },
+});
